@@ -1,0 +1,41 @@
+name: ストーリー
+description: ユーザ体験ベースのチケット。配下のタスクをまとめ、体験として成立するかを受入条件で確認します
+title: "[ストーリー] "
+body:
+  - type: textarea
+    id: purpose-background
+    attributes:
+      label: 目的・背景
+      description: なぜこの体験が必要か。企画・設計の議論で決まった、ドキュメントに書ききれていない前提や意図があればここに書いてください。開発・検証担当エージェントは、この内容を踏まえて判断します。非エンジニアが読んで分かる、画面と操作の言葉で書いてください。
+      placeholder: 例）初めて訪れた人が迷わず使い始められるようにする
+    validations:
+      required: true
+
+  - type: textarea
+    id: story-summary
+    attributes:
+      label: ストーリー概要
+      description: 利用する人が何をできるようになるか(体験の単位)。タイトルは「○○したい」「○○ができる」の形にしてください。非エンジニアが読んで分かる、画面と操作の言葉で書いてください。
+      placeholder: 例）トップ画面を開いて、そのまま遊び始められる
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: 受入条件
+      description: 子タスクがすべて完了したあと、検証担当エージェントが体験として成立するかを1つずつ確認します。条件ごとに1行ずつ、チェックボックス形式で記述してください。非エンジニアが読んで分かる、画面と操作の言葉で書いてください。起票前の調査で分かった文書の更新(ファイル名と内容)も、条件に含めてください。
+      value: |
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+
+  - type: textarea
+    id: related-docs
+    attributes:
+      label: 関連ドキュメント
+      description: 関連する設計ドキュメントなどへのリンク(任意)
+      placeholder: doc/200_要件定義・設計/230_設計書/231_UI規約.md
+    validations:
+      required: false

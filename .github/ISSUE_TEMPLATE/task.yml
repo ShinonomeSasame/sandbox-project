@@ -1,13 +1,22 @@
 name: タスク
-description: 開発・検証を担当するAIエージェントが参照するタスク起票用テンプレート
+description: エンジニア目線の実装タスク。開発・検証を担当するAIエージェントが参照します。必ず関連するストーリーの子にしてください
 title: "[タスク] "
 body:
+  - type: textarea
+    id: purpose-background
+    attributes:
+      label: 目的・背景
+      description: なぜこのタスクが必要か。企画・設計の議論で決まった、ドキュメントに書ききれていない前提や意図があればここに書いてください。開発担当エージェントは、この内容を踏まえて実装方針を判断します。非エンジニアが読んで分かる、画面と操作の言葉で書いてください。
+      placeholder: 例）画面を足すときに、作り直しを防ぐ
+    validations:
+      required: true
+
   - type: textarea
     id: task-summary
     attributes:
       label: タスク概要
-      description: 何を実装するか。開発担当エージェントはこの内容を元に実装範囲を判断します。
-      placeholder: 例）タイトル画面からゲーム画面への遷移を実装する
+      description: 何を実装・反映するか。タイトルは「○○の実装」「○○の反映」の形にしてください。開発担当エージェントはこの内容を元に実装範囲を判断します。非エンジニアが読んで分かる、画面と操作の言葉で書いてください。技術的な内容は<details>で折りたたんでください。
+      placeholder: 例）タイトル画面のボタンから、次の画面へ移れるようにする
     validations:
       required: true
 
@@ -15,7 +24,7 @@ body:
     id: acceptance-criteria
     attributes:
       label: 受入条件
-      description: 検証担当エージェントがこの項目を1つずつ確認します。条件ごとに1行ずつ、チェックボックス形式で記述してください。
+      description: 検証担当エージェントがこの項目を1つずつ確認します。条件ごとに1行ずつ、チェックボックス形式で記述してください。非エンジニアが読んで分かる、画面と操作の言葉で書いてください。
       value: |
         - [ ]
         - [ ]
@@ -27,6 +36,6 @@ body:
     attributes:
       label: 関連ドキュメント
       description: 関連する設計ドキュメントなどへのリンク(任意)
-      placeholder: docs/200_設計/210_ゲームデザイン/211_ゲームデザイン.md
+      placeholder: doc/200_要件定義・設計/230_設計書/231_UI規約.md
     validations:
       required: false
